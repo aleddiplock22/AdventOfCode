@@ -4,3 +4,4 @@ go.mod
 go.sum
 *_templ*
 _personal/*
+__pycache__
