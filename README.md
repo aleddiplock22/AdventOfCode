@@ -15,4 +15,4 @@ Find all problems here: https://adventofcode.com/
 
 ## Languages
 
-Go to language is Python, historically mainly Jupyter Notebooks. Did 2020 set of problems in Go to learn the language, now using a mix of Python/Go and sometimes Rust going forward.
+Go-to language is Python, historically mainly Jupyter Notebooks. Did 2020 set of problems in Go to learn the language, now using a mix of Python/Go and sometimes Rust going forward.
