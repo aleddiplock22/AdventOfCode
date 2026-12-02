@@ -6,16 +6,15 @@ class Day%(Solver):
         super().__init__(day=$)
 
     @property
-    def formatted_input():
-        # Remember: load based on self.test
+    def formatted_input(self):
         # Make use of helpers like self.load_problem_lines
         return None
 
-    def part_1(self, test=False):
+    def part_1(self, test: bool = False):
         self.test = test
         return super().part_1(test)
 
-    def part_2(self, test=False):
+    def part_2(self, test: bool = False):
         self.test = test
         return super().part_2(test)
 

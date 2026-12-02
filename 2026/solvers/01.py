@@ -10,7 +10,7 @@ class Day01(Solver):
 
     @property
     def formatted_input(self) -> list[str]:
-        return list(map(int, self.load_problem_lines(1, self.test)))
+        return list(map(int, self.load_problem_lines()))
 
     def counted_containers(self) -> list[tuple]:
         counter = defaultdict(int)

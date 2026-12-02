@@ -31,13 +31,13 @@ class Solver(ABC):
             "--- Advent Of Code 2026 ---",
             Fore.RESET,
             Fore.RED,
-            f"\nPart 1: Test={self.part_1(test=True)}, Main={self.part_1()}",
-            f"\nPart 2: Test={self.part_2(test=True)}, Main={self.part_2()}",
+            f"\n[Part 1] Test: {self.part_1(test=True)}, Main: {self.part_1()}",
+            f"\n[Part 2] Test: {self.part_2(test=True)}, Main: {self.part_2()}",
         )
 
     ### Helpers
-
-    @staticmethod
-    def load_problem_lines(day: int, test: bool = False) -> list[str]:
-        with INPUTS_DIR.joinpath(f"{day:02}/{'test' if test else 'main'}.txt").open("r") as f:
+    def load_problem_lines(self) -> list[str]:
+        with INPUTS_DIR.joinpath(f"{self.day:02}/{'test' if self.test else 'main'}.txt").open(
+            "r"
+        ) as f:
             return [line.strip() for line in f.readlines()]
