@@ -35,9 +35,19 @@ class Solver(ABC):
             f"\n[Part 2] Test: {self.part_2(test=True)}, Main: {self.part_2()}",
         )
 
+    @property
+    def _input_path(self) -> Path:
+        return INPUTS_DIR.joinpath(f"{self.day:02}/{'test' if self.test else 'main'}.txt")
+
     ### Helpers
     def load_problem_lines(self) -> list[str]:
-        with INPUTS_DIR.joinpath(f"{self.day:02}/{'test' if self.test else 'main'}.txt").open(
-            "r"
-        ) as f:
+        with self._input_path.open("r") as f:
             return [line.strip() for line in f.readlines()]
+
+    def load_grid(self) -> list[str]:
+        with self._input_path.open("r") as f:
+            return [[*line.strip()] for line in f.readlines()]
+
+    def print_grid(self, grid: list[list[str]]) -> None:
+        for _r, row in enumerate(grid):
+            print(row)
