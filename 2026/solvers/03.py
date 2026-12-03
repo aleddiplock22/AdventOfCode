@@ -106,6 +106,14 @@ class Day03(Solver):
         return total_squares
 
     def part_2(self, test: bool = False):
+        """
+        Notes:
+
+            - would've been good to think of this one as complex numbers rotating 90 deg kind of thing
+            so (x + iy), (x - iy), (-x - iy), (-x + iy) or something like that idk!
+            - also being more efficient to avoid having to sift out duplicates... oh well :)
+
+        """
         self.test = test
 
         grid = self.formatted_input  # grid[y][x]
