@@ -17,9 +17,12 @@ class Day04(Solver):
             return 1
         pattern = ""
 
-        for idx, char in enumerate(string):
+        idx = 0
+        while idx < len(string):
+            char = string[idx]
             if idx == 0 and char != "?":
                 pattern += char
+                idx += 1
                 continue
 
             if char == "?":
@@ -35,9 +38,11 @@ class Day04(Solver):
                 return best
 
             if char == pattern[idx % len(pattern)]:
+                idx += 1
                 continue
             else:
-                pattern = string[: idx + 1]
+                pattern += string[len(pattern)]
+                idx = len(pattern)
 
         return len(pattern)
 
@@ -47,14 +52,14 @@ class Day04(Solver):
         total = 0
         for string in self.formatted_input:
             ans = self.find_shortest_repeating_substring_length(string)
-            print(f"{string=} {ans=}")
             total += ans
 
         return total
 
     def part_2(self, test: bool = False):
         self.test = test
-        return super().part_2(test)
+
+        return self.find_shortest_repeating_substring_length("".join(self.formatted_input))
 
 
 if __name__ == "__main__":
